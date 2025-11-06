@@ -1,0 +1,29 @@
+The main goal of this project is to educate.
+It educated me when I had to learn about, understand and implement the principles of Ant Colony Optimization.
+Now it can be used to demonstrate how the algorithm works and behaves under different settings.
+
+Primary use:
+    - To ilustrate how ACO algorithm works and is affected by changing certain constants.
+    - Tutorial:
+        1. download the repository
+        2. install required dependencies (missing ones will be printed when you try to run it)
+        3. run the main.py file in python (e.g. in terminal using "python main.py")
+        4. open the main.py file in an editor of your choice and try changing some of the constants on lines 21-28
+        5. see how the results change based on different variable settings
+    Note: 
+        Since the algorithm employs a certain amount of randomness in choosing the next city it is not deterministic
+        - does not produce consistent results when run with same constants.
+    
+
+Secondary use:
+    - This use is purely computational - to calculate TSP tour (or a constrained one) for a given set of cities.
+    - Tutorial:
+        1. download the repository
+        2. install required dependencies (missing ones will be printed when you try to run it)
+        3. change the CSV file paths (and possibly column names) in code so that the code runs on the cities you need
+        4. run the main.py file and see how it fares
+        5. experimentally find constant settings (lines 21-28 in main.py) which produce the best results
+
+Genereal Note:
+    When you run the code you will be able to choose whether you want to see graphical output and what mode you want to run.
+    To better understand the difference between the modes, read the developer_documentation.txt file.

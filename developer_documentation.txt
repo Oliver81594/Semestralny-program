@@ -1,0 +1,56 @@
+The program solves two related problems.
+
+One is a traditional TSP problem of constructing the shortest possible tour visiting all the cities exactly once
+before returning back to the starting point.
+
+The second problem is a constrained TSP with two additions. One is an introduction of a distance limit - the tour cannot be longer than X.
+This means that we are selecting an ordered subset of cities. Second add-on is the introduction of another quantity apart from distance, that we
+are trying to minimize or maximize. In the example dataset present in the project the goal is to maximize population of visited cities.
+
+
+Input in form of CSV file(s): 
+    - required
+        - distances between each pair of cities
+
+    - optional
+        - geographical coordinates of the cities
+            - used for graphical presentation of the found solution
+    
+    - required for constrained TSP
+        - some kind of reward quantity for each city
+            - e.g. population in context of cities 
+
+Both problems employ the Ant Colony Optimization algorithm (with little differences).
+The algorithm is implemented using two classes:
+
+Ant class
+    - the goal of each ant is to tour all of the cities (or some in case of a distance limit)
+    - for each city pair, the ant knows its distance and ammount of pheromone present
+    - ant can remember which cities it has visited and which are left
+    - behavior: if there are unvisited cities, visited them
+        - tsp() method
+        - the next city is calculated using the length and ammount of pheromone on the route from the current city
+            - next_city() and city_score() methods
+    - each ant starts in a randomly picked city
+
+Colony class
+    - deploys N ants in each generation
+    - compares the tours found by each ant
+        - run_generation() method
+    - updates the pheromone matrix based on the best solutions
+        - more pheromone = higher appeal for ant
+        - in case of classic TSP
+            - shorter tour length = better solutions
+        - in case of constrained TSP with rewards 
+            - higher reward per tour = better solution
+        - update_pheromone() method
+    - repeats the process for X generations
+    - part of pheromone evaporates after each generation to prevent getting stuck at local maxima/minima
+        - evaporate_pheromone() method
+
+Each class is implemented twice (or thrice if you count the parent class) - once for classic TSP and once for constrained TSP 
+(and one parent class for common functionality).
+This is done to reduce branching in a single class as the problems require different implementation of some details.
+
+For more information about ACO algorithm:
+https://en.wikipedia.org/wiki/Ant_colony_optimization_algorithms
