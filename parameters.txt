@@ -1,0 +1,10 @@
+pheromone_power = 1.0
+distance_power = 1.0
+pheromone_evaporation_rate = 0.3
+pheromone_intensity = 1.0
+number_of_ants_per_generation = 20
+number_of_generations = 50
+limit = 1500
+
+cities_path = cities.csv
+distance_matrix_path = city_distance_matrix.csv

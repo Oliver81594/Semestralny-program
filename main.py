@@ -3,13 +3,36 @@ from aco import TSP_Colony, TSP_constrained_Colony
 from graphics import GUI
 
 
+# Read the parameters and CSV paths for algorithm
+params = {}
+with open("parameters.txt", "r") as f:
+    lines = f.readlines()
+    for i in range(len(lines)):
+        line = lines[i].strip()
+        if "=" not in line:
+            continue
+        key, value = line.split("=")
+        params[key.strip()] = value.strip()
+
+
+pheromone_power = float(params["pheromone_power"])
+distance_power = float(params["distance_power"])
+pheromone_evaporation_rate = float(params["pheromone_evaporation_rate"])
+pheromone_intensity = float(params["pheromone_intensity"])
+number_of_generations = int(params["number_of_generations"])
+number_of_ants_per_generation = int(params["number_of_ants_per_generation"])
+limit = int(params.get("population_limit", 0))
+
+cities_csv_path = params.get("cities_path")
+distance_matrix_path = params.get("distance_matrix_path")
+
 # Load the data from a CSV file
-citiesCSV = pandas.read_csv('cities.csv')
-distance_matrix = pandas.read_csv("city_distance_matrix.csv")
+citiesCSV = pandas.read_csv(cities_csv_path)
+distance_matrix = pandas.read_csv(distance_matrix_path)
 number_of_cities = len(citiesCSV)
 
 # Construct a distance matrix
-dist_matrix_csv = pandas.read_csv("city_distance_matrix.csv")
+dist_matrix_csv = pandas.read_csv(distance_matrix_path)
 dist_matrix = []
 for i in range(len(dist_matrix_csv)):
     row = []
@@ -17,15 +40,8 @@ for i in range(len(dist_matrix_csv)):
         row.append(int(dist))
     dist_matrix.append(row)
 
-# Constants for algorithm
-pheromone_power = 1
-distance_power = 1
-pheromone_evaporation_rate = 0.3
-pheromone_intensity = 1
-number_of_ants_per_generation = 20
-number_of_generations = 50
 
-limit = 1500
+# For constrained TSP - extract populations of cities
 populations = [int(citiesCSV.loc[i]["Population"]) for i in range(len(citiesCSV))]
 
 
